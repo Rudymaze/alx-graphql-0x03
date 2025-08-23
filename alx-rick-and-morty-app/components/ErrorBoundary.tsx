@@ -1,4 +1,5 @@
 import { ErrorBoundaryProps, State } from "@/interfaces";
+import * as Sentry from "@sentry/react";
 import React from "react";
 
 class ErrorBoundary extends React.Component<ErrorBoundaryProps, State> {
@@ -11,8 +12,12 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, State> {
     return { hasError: true };
   }
 
+  //   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+  //     console.log({ error, errorInfo });
+  //   }
+
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.log({ error, errorInfo });
+    Sentry.captureException(error, { extra: { ...errorInfo } });
   }
 
   render() {
